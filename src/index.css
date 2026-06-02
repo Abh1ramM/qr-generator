@@ -1,0 +1,35 @@
+@property --qr-r { syntax: '<integer>'; inherits: true; initial-value: 61; }
+@property --qr-g { syntax: '<integer>'; inherits: true; initial-value: 47; }
+@property --qr-b { syntax: '<integer>'; inherits: true; initial-value: 92; }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: #faf8ff;
+  color: #3d2f5c;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: 'Nunito', system-ui, sans-serif;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea {
+  font-family: 'Nunito', system-ui, sans-serif;
+}
