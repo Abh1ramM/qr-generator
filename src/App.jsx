@@ -169,6 +169,7 @@ export default function App() {
               fields={fields[contentMode]}
               onChange={setField}
               rawText={rawText}
+              color={color}
             />
           </div>
 
@@ -203,6 +204,11 @@ export default function App() {
                   className={`${styles.pill} ${size === s ? styles.pillActive : ''}`}
                   onClick={() => setSize(s)}
                   type="button"
+                  style={size === s ? {
+                    background: `rgba(${r},${g},${b},0.12)`,
+                    borderColor: `rgba(${r},${g},${b},0.45)`,
+                    color: color,
+                  } : undefined}
                 >
                   {s}
                 </button>
@@ -224,6 +230,11 @@ export default function App() {
                   className={`${styles.pill} ${ecLevel === l ? styles.pillActive : ''}`}
                   onClick={() => setEcLevel(l)}
                   type="button"
+                  style={ecLevel === l ? {
+                    background: `rgba(${r},${g},${b},0.12)`,
+                    borderColor: `rgba(${r},${g},${b},0.45)`,
+                    color: color,
+                  } : undefined}
                 >
                   {l}
                 </button>
@@ -571,7 +582,8 @@ function FormRow({ label, children }) {
   )
 }
 
-function ContentForm({ mode, fields: f, onChange, rawText }) {
+function ContentForm({ mode, fields: f, onChange, rawText, color }) {
+  const { r, g, b } = hexToRgb(color || '#3d2f5c')
   switch (mode) {
     case 'url':
       return (
@@ -671,6 +683,11 @@ function ContentForm({ mode, fields: f, onChange, rawText }) {
               {['WPA', 'WEP', 'None'].map(s => (
                 <button key={s} type="button"
                   className={`${styles.pill} ${f.security === s ? styles.pillActive : ''}`}
+                  style={f.security === s ? {
+                    background: `rgba(${r},${g},${b},0.12)`,
+                    borderColor: `rgba(${r},${g},${b},0.45)`,
+                    color: color,
+                  } : undefined}
                   onClick={() => onChange('security', s)}>
                   {s}
                 </button>
